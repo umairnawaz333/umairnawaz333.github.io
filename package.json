@@ -27,7 +27,6 @@
   },
   "homepage": "https://github.com/umairnawaz333/umairnawaz333.github.io#readme",
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

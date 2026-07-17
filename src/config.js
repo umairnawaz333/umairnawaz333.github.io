@@ -1,9 +1,8 @@
-// EmailJS Configuration
-// Get your credentials from https://www.emailjs.com/
-// Public Key: Account > General
-// Service ID & Template ID: From your EmailJS dashboard
+// Booking page for the "Book a Meeting" section.
+// Works with any of these free options — paste the shareable event link below:
+//   - Calendly (free plan):  https://calendly.com/<username>/<event>
+//   - Cal.com (free plan):   https://cal.com/<username>/<event>
+//   - Google Calendar appointment schedule: https://calendar.google.com/calendar/appointments/schedules/...
+// Set the event location to Google Meet so every booking gets a Meet link automatically.
 
-export const EMAILJS_PUBLIC_KEY = 'xNU7DS2oKG3vUAj1S';
-export const EMAILJS_SERVICE_ID = 'service_tf8auon';
-export const EMAILJS_TEMPLATE_ID = 'template_d5gm9uk';
-
+export const BOOKING_URL = 'https://calendly.com/umairnawaz/30min';

@@ -1,4 +1,4 @@
-import { ContactUs } from './ContactUs';
+import { BookMeeting } from './BookMeeting';
 import { useState } from 'react';
 
 function HomePage() {
@@ -89,7 +89,7 @@ function HomePage() {
                     name: 'CoinStackers.io',
                     link: 'https://www.coinstackers.io',
                     description: 'Developed Node.js services for tracking leads, user funnels, and data analytics.',
-                    image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://www.coinstackers.io&dimension=1280x720&delay=1000',
+                    image: '/coinstackers.svg',
                     highlights: [
                         'Integrated Mongoose for schema-based modeling and optimized NoSQL queries.',
                         'Built React.js interfaces for dashboards and lead insights.',
@@ -385,10 +385,10 @@ function HomePage() {
                     </div>
                 </section>
 
-                {/* Contact Form Section */}
+                {/* Booking Section */}
                 <section id="contact" className="mb-16 md:mb-24">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 text-center">Get In Touch</h2>
-                    <ContactUs />
+                    <h2 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 text-center">Book a Meeting</h2>
+                    <BookMeeting />
                 </section>
             </main>
         </div>
