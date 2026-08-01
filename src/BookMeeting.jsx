@@ -2,11 +2,6 @@ import { BOOKING_URL } from './config';
 
 const isConfigured = BOOKING_URL.startsWith('https://');
 
-// Google Calendar booking pages need gv=true to render inside an iframe
-const embedUrl = BOOKING_URL.includes('calendar.google.com')
-    ? `${BOOKING_URL}${BOOKING_URL.includes('?') ? '&' : '?'}gv=true`
-    : BOOKING_URL;
-
 export const BookMeeting = () => {
     if (!isConfigured) {
         return (
@@ -28,29 +23,28 @@ export const BookMeeting = () => {
     }
 
     return (
-        <div className="max-w-4xl mx-auto">
-            <p className="text-center text-gray-600 mb-6">
+        <div className="max-w-2xl mx-auto text-center">
+            <p className="text-gray-600 mb-6">
                 Pick a time that works for you — a Google Meet link is added to the invite automatically.
             </p>
-            <div className="border border-gray-200 rounded-lg overflow-hidden">
-                <iframe
-                    src={embedUrl}
-                    title="Book a meeting with Umair Nawaz"
-                    className="w-full"
-                    style={{ height: '700px', border: 0 }}
-                />
-            </div>
-            <p className="text-center text-sm text-gray-500 mt-4">
-                Calendar not loading?{' '}
-                <a
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-gray-700 underline hover:text-gray-900 transition-colors"
-                >
-                    Open the booking page in a new tab
-                </a>
-                .
+            <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium"
+            >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                </svg>
+                Schedule a Google Meet
+            </a>
+            <p className="text-sm text-gray-500 mt-4">
+                Opens my Google Calendar booking page — 15 minute slots.
             </p>
         </div>
     );

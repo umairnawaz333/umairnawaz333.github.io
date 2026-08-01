@@ -1,8 +1,8 @@
 // Booking page for the "Book a Meeting" section — Google Calendar appointment schedule.
-// Must be the /calendar/appointments/schedules/<id> form: BookMeeting appends ?gv=true to it,
-// and only that combination is iframe-embeddable. The short calendar.app.google/<id> link and
-// its /appointments/schedules/<id> redirect target both send X-Frame-Options: SAMEORIGIN.
+// Use the short calendar.app.google/<id> link: it is registered as an Android App Link /
+// iOS Universal Link, so tapping it on mobile opens the Google Calendar app when installed
+// and falls back to the browser otherwise. The long calendar.google.com/... form does not
+// deep-link into the app.
 // Set the schedule's conferencing to Google Meet so every booking gets a Meet link automatically.
 
-export const BOOKING_URL =
-    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Isov3_suckOg9gcmBB8qFJDbUUkynauNR3bBdHLHOEV_Fq5nV5RiSsglSP2glptscvT2H3gp8';
+export const BOOKING_URL = 'https://calendar.app.google/dCHrytQVAYWogwta9';
