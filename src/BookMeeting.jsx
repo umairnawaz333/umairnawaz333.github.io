@@ -2,8 +2,7 @@ import { BOOKING_URL } from './config';
 
 const isConfigured = BOOKING_URL.startsWith('https://');
 
-// Google Calendar booking pages need gv=true to render inside an iframe;
-// Calendly and Cal.com links embed as-is
+// Google Calendar booking pages need gv=true to render inside an iframe
 const embedUrl = BOOKING_URL.includes('calendar.google.com')
     ? `${BOOKING_URL}${BOOKING_URL.includes('?') ? '&' : '?'}gv=true`
     : BOOKING_URL;
