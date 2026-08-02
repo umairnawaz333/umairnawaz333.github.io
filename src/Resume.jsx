@@ -110,8 +110,8 @@ function Resume() {
                     <p className="text-xl md:text-2xl text-gray-600 font-normal">Full Stack Software Engineer</p>
                     
                     <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm md:text-base text-gray-600">
-                        <a href="mailto:umair.nawaz1997@gmail.com" className="hover:text-gray-900 transition-colors">
-                            umair.nawaz1997@gmail.com
+                        <a href="mailto:umairnawazcui@gmail.com" className="hover:text-gray-900 transition-colors">
+                            umairnawazcui@gmail.com
                         </a>
                         <a href="tel:+923322253600" className="hover:text-gray-900 transition-colors">
                             +92 332 2253600

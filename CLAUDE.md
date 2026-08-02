@@ -12,6 +12,7 @@ Personal portfolio site of Muhammad Umair Nawaz (React 19 + Vite + Tailwind CSS 
 npm run dev      # Vite dev server
 npm run build    # production build into dist/
 npm run preview  # serve the production build locally
+npm run resume   # regenerate the resume PDF from resume/resume.md
 npm run deploy   # build + copy dist/* to repo root + git commit "Deploy" + push
 ```
 
@@ -28,6 +29,18 @@ Before developing or building, make sure `index.html` references the source entr
 ```
 
 (and no `<link rel="stylesheet" href="/assets/...">` line). A known-good dev version exists at `git show 450eb30:index.html`. The committed root `assets/` directory is likewise a build artifact, not source.
+
+## Resume
+
+`resume/resume.md` is the single source of truth for the resume — never hand-edit the PDF. The flow is:
+
+1. Edit `resume/resume.md` (and `resume/resume.css` for print styling).
+2. `npm run resume` → renders Markdown → HTML → PDF via **headless Google Chrome** (`scripts/build-resume.mjs`) into `public/Muhammad-Umair-Nawaz-Resume.pdf`. Chrome is used instead of Puppeteer so the repo doesn't carry a bundled Chromium; override the binary with `CHROME_PATH` if needed.
+3. `npm run deploy` — Vite copies `public/` into `dist/`, and deploy copies `dist/*` to the repo root, so the PDF is served at `/Muhammad-Umair-Nawaz-Resume.pdf`.
+
+The PDF is linked from the hero section via `RESUME_URL` in `src/config.js`. The CSS is deliberately single-column with real selectable text — multi-column layouts and text-in-images are what break ATS and AI resume parsers. Keep it that way, and keep it to two pages.
+
+Résumé content is duplicated between `resume/resume.md` and the data arrays in `HomePage.jsx`; when you change one, change the other.
 
 ## Architecture
 

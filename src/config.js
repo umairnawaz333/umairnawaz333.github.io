@@ -6,3 +6,7 @@
 // Set the schedule's conferencing to Google Meet so every booking gets a Meet link automatically.
 
 export const BOOKING_URL = 'https://calendar.app.google/dCHrytQVAYWogwta9';
+
+// Resume PDF, generated from resume/resume.md by `npm run resume` into public/.
+// Edit the markdown, re-run that script, then deploy — never hand-edit the PDF.
+export const RESUME_URL = '/Muhammad-Umair-Nawaz-Resume.pdf';

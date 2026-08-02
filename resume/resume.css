@@ -1,0 +1,140 @@
+/* Print styling for the generated resume PDF.
+   Deliberately single-column with real selectable text and standard section
+   headings — multi-column layouts and text-in-images are what break ATS and
+   AI resume parsers. */
+
+@page {
+    size: A4;
+    margin: 11mm 13mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.3;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Name */
+h1 {
+    font-size: 21pt;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.4pt;
+    color: #111827;
+}
+
+/* Job title — the h2 immediately after the name */
+h1 + h2 {
+    font-size: 11.5pt;
+    font-weight: 500;
+    color: #4b5563;
+    margin: 2pt 0 0;
+    border: 0;
+    padding: 0;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Contact line — the paragraph after the title */
+h1 + h2 + p {
+    margin: 5pt 0 0;
+    font-size: 9pt;
+    color: #374151;
+    padding-bottom: 8pt;
+    border-bottom: 1.2pt solid #111827;
+}
+
+/* Section headings */
+h2 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    color: #111827;
+    margin: 8pt 0 3.5pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.6pt solid #d1d5db;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* Employer / degree */
+h3 {
+    font-size: 10.5pt;
+    margin: 7pt 0 1pt;
+    color: #111827;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* Date / location line under an employer */
+h3 + p em {
+    color: #4b5563;
+    font-style: normal;
+    font-size: 9pt;
+}
+
+h3 + p {
+    margin: 0 0 4pt;
+}
+
+p {
+    margin: 0 0 5pt;
+    orphans: 2;
+    widows: 2;
+}
+
+/* Project name lines — a bold-led paragraph directly before a list */
+p:has(+ ul) strong:first-child {
+    font-size: 9.8pt;
+}
+
+p:has(+ ul) {
+    margin: 6pt 0 2pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+ul {
+    margin: 0 0 5pt;
+    padding-left: 13pt;
+}
+
+li {
+    margin-bottom: 1.2pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+strong {
+    color: #111827;
+    font-weight: 600;
+}
+
+a {
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+/* Inline brand icons in the contact line. Purely decorative — the handle stays
+   real text and the URL stays in the href, so ATS parsers lose nothing. */
+svg.ci {
+    width: 8.5pt;
+    height: 8.5pt;
+    fill: #374151;
+    vertical-align: -1pt;
+    margin-right: 2.5pt;
+}
+
+/* Keep a heading attached to the block that follows it */
+h2, h3 {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
