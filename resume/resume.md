@@ -21,11 +21,11 @@ Full Stack Engineer with 5+ years of experience building scalable systems for di
 
 **Front-End:** React.js, Redux, Next.js, Tailwind CSS, Mantine, Material-UI, Chakra UI, React Router, React Query, Zustand, React Hook Form, Storybook
 
-**Back-End:** JavaScript (ES6+), TypeScript, Node.js, NestJS, Microservices, Monolithic Architectures, RESTful APIs, GraphQL (Queries, Mutations, Resolvers), TypeORM, Prisma ORM, Sequelize, Webhooks, Event-Driven Systems, WebSockets, FastAPI, Django, Authentication & Authorization (JWT, OAuth)
+**Back-End:** JavaScript (ES6+), TypeScript, Node.js, NestJS, Microservices, Monolithic Architectures, RESTful APIs, GraphQL (Queries, Mutations, Resolvers), TypeORM, Prisma ORM, Sequelize, Webhooks, Event-Driven Systems, WebSockets, FastAPI, Django, Authentication & Authorization (JWT, OAuth), Third-Party Integrations (Twilio, SendGrid, Firebase Cloud Messaging), Feature Flags (PostHog)
 
 **Databases & Caching:** PostgreSQL, MongoDB (Mongoose), Microsoft SQL Server (MSSQL), Redis, Firebase Realtime Database
 
-**Cloud & DevOps:** AWS (EC2, S3, Lambda, CloudFront, Secrets Manager, CloudWatch), Google Cloud (Cloud Scheduler, Cloud Queues), Docker Compose, GitHub Actions
+**Cloud & DevOps:** AWS (EC2, ECS, S3, Lambda, CloudFront, Secrets Manager, CloudWatch), Google Cloud (Cloud Scheduler, Cloud Queues), Docker Compose, GitHub Actions
 
 **Testing & Optimization:** Playwright (headless end-to-end suites in CI), Jest, Supertest, React Testing Library, Unit / Integration / Functional Testing, API testing (Postman), Debugging & Profiling, Lighthouse Performance Audits, Error Monitoring & Reporting (Sentry)
 
@@ -37,14 +37,17 @@ Full Stack Engineer with 5+ years of experience building scalable systems for di
 
 *08/2021 – Present | Lahore, Pakistan*
 
-**Lula Commerce** — [lulacommerce.com](https://www.lulacommerce.com/)
+**Lula Commerce** — U.S. Convenience-Retail Commerce Platform — [lulacommerce.com](https://www.lulacommerce.com/)
 
-- Built and maintained a microservices architecture in Node.js/NestJS, developing optimized RESTful APIs for catalog, checkout, and order management services.
-- Integrated third-party delivery platforms including UberEats, DoorDash, and Grubhub to sync menus, manage incoming orders, and update order statuses across end-to-end commerce operations.
-- Integrated React/Next.js front-end modules with microservices through secure API gateways.
-- Designed and improved PostgreSQL schemas, ensuring high-performance queries and backward compatibility.
-- Built responsive UI components with Tailwind CSS.
-- Used Claude Code to accelerate service scaffolding and cross-service refactors, with MCP-connected database context so generated queries matched the live schema; reviewed and load-tested all generated code before release.
+*Venture-backed platform ($16M+ raised, incl. an $8M Series A) digitizing U.S. convenience retail: 2,200+ stores across all 50 states, ~24,000 orders/week, ~$2M monthly sales.*
+
+- Led backend engineering across core microservices for stores, orders, inventory, and partner integrations, contributing directly to the $8M Series A round.
+- Migrated a legacy monolith to AWS ECS-based microservices and added Redis caching with PostgreSQL query tuning — cutting infrastructure costs by **$12,000+ annually** and increasing order processing speed by **60%**.
+- Built low-latency (**3–5 ms**) webhooks for UberEats, DoorDash, and Grubhub, enabling real-time order ingestion at scale.
+- Developed inventory and item-management services, onboarding **440+ stores in a single batch with 100% uptime**, and gated new functionality behind PostHog feature flags for controlled rollout.
+- Integrated Twilio, SendGrid, and Firebase Cloud Messaging, improving notification reliability and saving **$1,100–$1,200/month**.
+- Mentored junior engineers and set backend standards for architecture, performance, and code review.
+- Used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors; reviewed and load-tested all generated code before release.
 
 **Mental Health Match** — [mentalhealthmatch.com](https://mentalhealthmatch.com/)
 
@@ -107,9 +110,3 @@ Full Stack Engineer with 5+ years of experience building scalable systems for di
 
 - **Relevant coursework:** Data Structures & Algorithms, Databases, Web Engineering, Object-Oriented Programming, Artificial Intelligence, Machine Learning, Parallel Programming, Programming Fundamentals.
 - Represented the university in multiple programming competitions.
-
-## Approach
-
-- End-to-end delivery, from architecture through deployment.
-- Comfortable working solo or embedded in a team, in fast-moving or ambiguous environments.
-- A point of view on where AI tooling genuinely helps and where it quietly breaks things.

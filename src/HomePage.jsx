@@ -23,9 +23,9 @@ function HomePage() {
     };
     const skills = {
         frontend: ['React.js', 'Redux', 'Next.js (App Router)', 'React Server Components', 'Streaming SSR / ISR', 'TypeScript', 'Design Systems & Component Libraries', 'Micro-Frontend Architecture', 'Code Splitting & Bundle Optimization', 'Real-Time UI (WebSockets)', 'Tailwind CSS', 'Mantine', 'Material-UI', 'Chakra UI', 'React Query', 'Zustand', 'React Hook Form', 'Storybook'],
-        backend: ['JavaScript (ES6+)', 'TypeScript', 'Node.js', 'NestJS', 'Microservices', 'Distributed & Event-Driven Architecture', 'Domain-Driven Design', 'CQRS & Saga Patterns', 'Message Queues & Background Jobs', 'Idempotency & Retry Semantics', 'Circuit Breakers & Backpressure', 'API Gateways', 'Multi-Tenancy', 'RESTful APIs', 'GraphQL (Queries, Mutations, Resolvers)', 'WebSockets', 'Webhooks', 'TypeORM', 'Prisma ORM', 'Sequelize', 'FastAPI', 'Django', 'Auth & Authorization (JWT, OAuth, RBAC)'],
+        backend: ['JavaScript (ES6+)', 'TypeScript', 'Node.js', 'NestJS', 'Microservices', 'Distributed & Event-Driven Architecture', 'Domain-Driven Design', 'CQRS & Saga Patterns', 'Message Queues & Background Jobs', 'Idempotency & Retry Semantics', 'Circuit Breakers & Backpressure', 'API Gateways', 'Multi-Tenancy', 'RESTful APIs', 'GraphQL (Queries, Mutations, Resolvers)', 'WebSockets', 'Webhooks', 'TypeORM', 'Prisma ORM', 'Sequelize', 'FastAPI', 'Django', 'Auth & Authorization (JWT, OAuth, RBAC)', 'Third-Party Integrations (Twilio, SendGrid, Firebase Cloud Messaging)', 'Feature Flags (PostHog)'],
         databases: ['PostgreSQL', 'MongoDB (Mongoose)', 'Microsoft SQL Server (MSSQL)', 'Redis', 'Firebase Realtime Database', 'Query Optimization & Index Strategy', 'Zero-Downtime Migrations', 'Partitioning & Sharding', 'Read Replicas & Connection Pooling', 'Transactions & Isolation Levels', 'Cache Invalidation Strategies', 'Aggregation Pipelines', 'Data Modeling for Scale'],
-        cloud: ['AWS (EC2, S3, Lambda, CloudFront, Secrets Manager, CloudWatch)', 'Google Cloud (Cloud Scheduler, Cloud Queues)', 'Serverless Architecture', 'Docker & Container Orchestration', 'CI/CD Pipelines (GitHub Actions)', 'Zero-Downtime Deployments', 'Auto-Scaling & Load Balancing', 'CDN & Edge Caching', 'Observability, Logging & Alerting', 'Least-Privilege IAM & Secrets Management', 'Cloud Cost Optimization'],
+        cloud: ['AWS (EC2, ECS, S3, Lambda, CloudFront, Secrets Manager, CloudWatch)', 'Google Cloud (Cloud Scheduler, Cloud Queues)', 'Serverless Architecture', 'Docker & Container Orchestration', 'CI/CD Pipelines (GitHub Actions)', 'Zero-Downtime Deployments', 'Auto-Scaling & Load Balancing', 'CDN & Edge Caching', 'Observability, Logging & Alerting', 'Least-Privilege IAM & Secrets Management', 'Cloud Cost Optimization'],
         testing: ['Playwright (Headless E2E in CI)', 'Jest', 'Supertest', 'React Testing Library', 'Unit Testing', 'Integration Testing', 'Functional Testing', 'API Testing (Postman)', 'Test Automation in CI (GitHub Actions)', 'Debugging & Profiling', 'Lighthouse Performance Audits', 'Error Monitoring and Reporting (Sentry)'],
         ai: ['Claude / Claude Code', 'Cursor', 'GitHub Copilot', 'OpenAI Codex', 'ChatGPT', 'Perplexity', 'Model Context Protocol (MCP)', 'LLM API Integration', 'RAG Pipelines (Embeddings, Chunking, Vector Search)', 'Prompt Engineering', 'Evaluation & Token-Cost Optimization']
     };
@@ -40,14 +40,16 @@ function HomePage() {
                 {
                     name: 'Lula Commerce',
                     link: 'https://www.lulacommerce.com/',
-                    description: 'Built and maintained a microservices architecture using Node.js/NestJS while developing optimized RESTful APIs for modular services including catalog, checkout, and order management.',
+                    description: 'Venture-backed U.S. convenience-retail commerce platform ($16M+ raised, including an $8M Series A) serving 2,200+ stores across all 50 states, ~24,000 orders per week, and ~$2M in monthly sales. Led backend engineering across core microservices for stores, orders, inventory, and partner integrations.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://www.lulacommerce.com&dimension=1280x720',
                     highlights: [
-                        'Integrated third-party delivery platforms such as UberEats, DoorDash, and Grubhub to sync menus, manage incoming orders, update order statuses, and streamline end-to-end eCommerce operations.',
-                        'Integrated React/Next.js front-end modules with microservices through secure API gateways.',
-                        'Designed and improved PostgreSQL schemas, ensuring high-performance queries and backward compatibility.',
-                        'Created responsive UI components with Tailwind',
-                        'Used Claude Code to accelerate service scaffolding and cross-service refactors, with MCP-connected database context so generated queries matched the live schema; reviewed and load-tested all generated code before release.'
+                        'Led backend engineering across core microservices for stores, orders, inventory, and partner integrations, contributing directly to the $8M Series A round.',
+                        'Migrated a legacy monolith to AWS ECS-based microservices and added Redis caching with PostgreSQL query tuning \u2014 cutting infrastructure costs by $12,000+ annually and increasing order processing speed by 60%.',
+                        'Built low-latency (3\u20135 ms) webhooks for UberEats, DoorDash, and Grubhub, enabling real-time order ingestion at scale.',
+                        'Developed inventory and item-management services, onboarding 440+ stores in a single batch with 100% uptime, and gated new functionality behind PostHog feature flags for controlled rollout.',
+                        'Integrated Twilio, SendGrid, and Firebase Cloud Messaging, improving notification reliability and saving $1,100\u2013$1,200 per month.',
+                        'Mentored junior engineers and set backend standards for architecture, performance, and code review.',
+                        'Used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors; reviewed and load-tested all generated code before release.'
                     ]
                 },
                 {
