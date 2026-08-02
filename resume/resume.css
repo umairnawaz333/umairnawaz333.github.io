@@ -118,8 +118,10 @@ strong {
     font-weight: 600;
 }
 
+/* Links stay the same colour as the surrounding text — a printed resume reads
+   cleaner without blue. The href is still live in the PDF. */
 a {
-    color: #1d4ed8;
+    color: inherit;
     text-decoration: none;
 }
 
