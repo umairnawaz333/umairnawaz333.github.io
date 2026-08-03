@@ -42,6 +42,19 @@ The PDF is linked from the hero section via `RESUME_URL` in `src/config.js`. The
 
 Résumé content is duplicated between `resume/resume.md` and the data arrays in `HomePage.jsx`; when you change one, change the other.
 
+## Assets
+
+Project images live in `public/`, served from the site root:
+
+- `public/images/` — raster screenshots (`.jpg`/`.png`)
+- `public/svg/` — vector art
+
+Reference them by absolute path (`/images/foo.jpg`), not by import — files in `public/` are copied verbatim by Vite, so they are not fingerprinted and are not resolved through the bundler.
+
+Project card thumbnails are fetched at runtime from the screenshotmachine.com API, which intermittently fails or rate-limits. A project can declare a `fallback` path in the `experience` data in `HomePage.jsx`; the `<img onError>` handler swaps to it once (guarded by a `data-used-fallback` flag so a broken fallback can't loop). Every Esketchers project has a fallback (`public/images/*.jpg`, plus `public/svg/coinstackers.svg`); Quizpops does not.
+
+Because deploy copies `dist/*` to the repo root, everything under `public/` also lands at the repo root — `/images/` and `/svg/` become real directories there. Deleting a file from `public/` does **not** remove the already-committed copy at the root; delete that by hand too.
+
 ## Architecture
 
 - Single page, no router. `src/main.jsx` → `App.jsx` → `HomePage.jsx`. Navigation is smooth-scroll to section ids (`hero`, `about`, `skills`, `experience`, `education`, `contact`) with a hardcoded header offset (330px mobile / 90px desktop) in `scrollToSection`.

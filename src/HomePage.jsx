@@ -21,13 +21,16 @@ function HomePage() {
             setMobileMenuOpen(false);
         }
     };
+    // Project thumbnails come from the screenshotmachine API, which intermittently
+    // fails or rate-limits. A project with a `fallback` (a file under public/) swaps
+    // to it on error — see the <img onError> handler below.
     const skills = {
         frontend: ['React.js', 'Redux', 'Next.js (App Router)', 'React Server Components', 'Streaming SSR / ISR', 'TypeScript', 'Design Systems & Component Libraries', 'Micro-Frontend Architecture', 'Code Splitting & Bundle Optimization', 'Real-Time UI (WebSockets)', 'Tailwind CSS', 'Mantine', 'Material-UI', 'Chakra UI', 'React Query', 'Zustand', 'React Hook Form', 'Storybook'],
-        backend: ['JavaScript (ES6+)', 'TypeScript', 'Node.js', 'NestJS', 'Microservices', 'Distributed & Event-Driven Architecture', 'Domain-Driven Design', 'CQRS & Saga Patterns', 'Message Queues & Background Jobs', 'Idempotency & Retry Semantics', 'Circuit Breakers & Backpressure', 'API Gateways', 'Multi-Tenancy', 'RESTful APIs', 'GraphQL (Queries, Mutations, Resolvers)', 'WebSockets', 'Webhooks', 'TypeORM', 'Prisma ORM', 'Sequelize', 'FastAPI', 'Django', 'Auth & Authorization (JWT, OAuth, RBAC)', 'Third-Party Integrations (Twilio, SendGrid, Firebase Cloud Messaging)', 'Feature Flags (PostHog)'],
+        backend: ['JavaScript (ES6+)', 'TypeScript', 'Node.js', 'NestJS', 'Microservices', 'API Gateways', 'Multi-Tenancy', 'RESTful APIs', 'GraphQL (Queries, Mutations, Resolvers)', 'WebSockets', 'Webhooks', 'TypeORM', 'Prisma ORM', 'Sequelize', 'FastAPI', 'Django', 'Auth & Authorization (JWT, OAuth, RBAC)', 'Third-Party Integrations (Twilio, SendGrid, Firebase Cloud Messaging)', 'Feature Flags (PostHog)'],
         databases: ['PostgreSQL', 'MongoDB (Mongoose)', 'Microsoft SQL Server (MSSQL)', 'Redis', 'Firebase Realtime Database', 'Query Optimization & Index Strategy', 'Zero-Downtime Migrations', 'Partitioning & Sharding', 'Read Replicas & Connection Pooling', 'Transactions & Isolation Levels', 'Cache Invalidation Strategies', 'Aggregation Pipelines', 'Data Modeling for Scale'],
         cloud: ['AWS (EC2, ECS, S3, Lambda, CloudFront, Secrets Manager, CloudWatch)', 'Google Cloud (Cloud Scheduler, Cloud Queues)', 'Serverless Architecture', 'Docker & Container Orchestration', 'CI/CD Pipelines (GitHub Actions)', 'Zero-Downtime Deployments', 'Auto-Scaling & Load Balancing', 'CDN & Edge Caching', 'Observability, Logging & Alerting', 'Least-Privilege IAM & Secrets Management', 'Cloud Cost Optimization'],
         testing: ['Playwright (Headless E2E in CI)', 'Jest', 'Supertest', 'React Testing Library', 'Unit Testing', 'Integration Testing', 'Functional Testing', 'API Testing (Postman)', 'Test Automation in CI (GitHub Actions)', 'Debugging & Profiling', 'Lighthouse Performance Audits', 'Error Monitoring and Reporting (Sentry)'],
-        ai: ['Claude / Claude Code', 'Cursor', 'GitHub Copilot', 'OpenAI Codex', 'ChatGPT', 'Perplexity', 'Model Context Protocol (MCP)', 'LLM API Integration', 'RAG Pipelines (Embeddings, Chunking, Vector Search)', 'Prompt Engineering', 'Evaluation & Token-Cost Optimization']
+        ai: ['Claude / Claude Code', 'Cursor', 'GitHub Copilot', 'OpenAI Codex', 'ChatGPT', 'Perplexity', 'Model Context Protocol (MCP)', 'Superpowers Skills (Brainstorming, Writing/Executing Plans, TDD, Systematic Debugging, Verification)', 'LLM API Integration', 'RAG Pipelines (Embeddings, Chunking, Vector Search)', 'Prompt Engineering', 'Evaluation & Token-Cost Optimization']
     };
 
     const experience = [
@@ -40,16 +43,15 @@ function HomePage() {
                 {
                     name: 'Lula Commerce',
                     link: 'https://www.lulacommerce.com/',
-                    description: 'Venture-backed U.S. convenience-retail commerce platform ($16M+ raised, including an $8M Series A) serving 2,200+ stores across all 50 states, ~24,000 orders per week, and ~$2M in monthly sales. Led backend engineering across core microservices for stores, orders, inventory, and partner integrations.',
+                    description: 'U.S. convenience-retail commerce platform ($16M+ raised, including an $8M Series A): 2,200+ stores across all 50 states, ~24,000 orders per week, ~$2M in monthly sales.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://www.lulacommerce.com&dimension=1280x720',
+                    fallback: '/images/lula-commerce.jpg',
                     highlights: [
                         'Led backend engineering across core microservices for stores, orders, inventory, and partner integrations, contributing directly to the $8M Series A round.',
-                        'Migrated a legacy monolith to AWS ECS-based microservices and added Redis caching with PostgreSQL query tuning \u2014 cutting infrastructure costs by $12,000+ annually and increasing order processing speed by 60%.',
-                        'Built low-latency (3\u20135 ms) webhooks for UberEats, DoorDash, and Grubhub, enabling real-time order ingestion at scale.',
-                        'Developed inventory and item-management services, onboarding 440+ stores in a single batch with 100% uptime, and gated new functionality behind PostHog feature flags for controlled rollout.',
-                        'Integrated Twilio, SendGrid, and Firebase Cloud Messaging, improving notification reliability and saving $1,100\u2013$1,200 per month.',
-                        'Mentored junior engineers and set backend standards for architecture, performance, and code review.',
-                        'Used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors; reviewed and load-tested all generated code before release.'
+                        'Migrated a legacy monolith to AWS ECS microservices with Redis caching and PostgreSQL query tuning — cutting infrastructure costs $12,000+/year and increasing order processing speed 60%.',
+                        'Built low-latency (3–5 ms) webhooks for UberEats, DoorDash, and Grubhub, and onboarded 440+ stores in a single batch with 100% uptime behind PostHog feature flags.',
+                        'Integrated Twilio, SendGrid, and Firebase Cloud Messaging, improving notification reliability and saving $1,100–$1,200 per month.',
+                        'Mentored junior engineers and set backend standards; used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors.'
                     ]
                 },
                 {
@@ -57,8 +59,9 @@ function HomePage() {
                     link: 'https://mentalhealthmatch.com/',
                     description: 'Created Node.js backend services to support therapist-client matching logic.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://mentalhealthmatch.com&dimension=1280x720',
+                    fallback: '/images/mental-health-match.jpg',
                     highlights: [
-                        'Built SEO-optimized Next.js pages, ensuring fast SSR/ISR and improved Google crawl ranking.',
+                        'Built SEO-optimized Next.js pages with fast SSR/ISR, achieving a 100/100 SEO score and improving Google crawl ranking.',
                         'Designed and tuned PostgreSQL queries for user profiles and search filters.',
                         'Developed responsive UI components with Tailwind.',
                         'Improved overall site visibility through structured data and crawl-friendly routing.',
@@ -72,6 +75,7 @@ function HomePage() {
                     link: 'https://mapforce.io/',
                     description: 'Developed Node.js backend to manage multi-business operations, syncing data with Firebase Realtime Database.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://mapforce.io&dimension=1280x720',
+                    fallback: '/images/mapforce.jpg',
                     highlights: [
                         'Integrated Google Business API to manage multiple business locations from a single platform (photos upload, business details update, hours/time changes, scheduled updates, video uploads).',
                         'Implemented Firebase Auth for secure login and session handling.',
@@ -85,6 +89,7 @@ function HomePage() {
                     link: 'https://www.bluecord.com/',
                     description: 'Developed Django backend with GraphQL schema (queries/mutations) to support CRM workflows.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://www.bluecord.com&dimension=1280x720',
+                    fallback: '/images/bluecord.jpg',
                     highlights: [
                         'Integrated React.js components consuming GraphQL APIs for dynamic data rendering.',
                         'Designed and optimized PostgreSQL database models and relationships.',
@@ -97,7 +102,8 @@ function HomePage() {
                     name: 'CoinStackers.io',
                     link: 'https://www.coinstackers.io',
                     description: 'Developed Node.js services for tracking leads, user funnels, and data analytics.',
-                    image: '/coinstackers.svg',
+                    image: '/svg/coinstackers.svg',
+                    fallback: '/svg/coinstackers.svg',
                     highlights: [
                         'Integrated Mongoose for schema-based modeling and optimized NoSQL queries.',
                         'Built React.js interfaces for dashboards and lead insights.',
@@ -110,9 +116,10 @@ function HomePage() {
                     link: 'https://trackhabit.io',
                     description: 'Built React.js UI for managing habits, progress logs, and task automation flows.',
                     image: 'https://api.screenshotmachine.com/?key=0a4873&url=https://trackhabit.io&dimension=1280x720',
+                    fallback: '/images/trackhabit.jpg',
                     highlights: [
                         'Integrated FastAPI backend for habit tracking, scheduling, and data operations.',
-                        'Integrated ChatGPT APIs to generate AI-driven task plans from user-selected timelines \u2014 including prompt design, response validation, and token-cost control.',
+                        'Integrated ChatGPT APIs to generate AI-driven task plans from user-selected timelines — including prompt design, response validation, and token-cost control.',
                         'Implemented real-time habit status updates and reminders for user engagement.'
                     ]
                 }
@@ -368,10 +375,20 @@ function HomePage() {
                                         <div key={pIdx} className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
                                             <a href={project.link} target="_blank" rel="noopener noreferrer">
                                                 <div className="w-full aspect-video bg-gray-200 flex items-center justify-center overflow-hidden">
-                                                    <img 
-                                                        src={project.image} 
+                                                    <img
+                                                        src={project.image}
                                                         alt={project.name}
+                                                        loading="lazy"
                                                         className="w-full h-full object-cover"
+                                                        onError={(e) => {
+                                                            // Swap to the local SVG once; the guard stops an error loop
+                                                            // if the fallback itself ever fails to load.
+                                                            const img = e.currentTarget;
+                                                            if (project.fallback && !img.dataset.usedFallback) {
+                                                                img.dataset.usedFallback = 'true';
+                                                                img.src = project.fallback;
+                                                            }
+                                                        }}
                                                     />
                                                 </div>
                                             </a>

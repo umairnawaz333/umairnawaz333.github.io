@@ -5,8 +5,10 @@
   "description": "Portfolio of Muhammad Umair Nawaz - Full Stack Software Engineer",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/restore-index.mjs",
     "dev": "vite",
     "resume": "node scripts/build-resume.mjs",
+    "prebuild": "node scripts/restore-index.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "npm run build && rm -f index.html && rm -rf assets && cp -r dist/* . && git add . && git commit -m 'Deploy' && git push"

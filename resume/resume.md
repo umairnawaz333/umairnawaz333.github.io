@@ -29,7 +29,7 @@ Full Stack Engineer with 5+ years of experience building scalable systems for di
 
 **Testing & Optimization:** Playwright (headless end-to-end suites in CI), Jest, Supertest, React Testing Library, Unit / Integration / Functional Testing, API testing (Postman), Debugging & Profiling, Lighthouse Performance Audits, Error Monitoring & Reporting (Sentry)
 
-**AI Engineering:** Claude / Claude Code, Cursor, GitHub Copilot, OpenAI Codex, ChatGPT, Perplexity, Model Context Protocol (MCP), LLM API integration, RAG pipelines (embeddings, chunking, vector search), prompt engineering, evaluation & token-cost optimization
+**AI Engineering:** Claude / Claude Code, Cursor, GitHub Copilot, OpenAI Codex, ChatGPT, Perplexity, Model Context Protocol (MCP), Superpowers Skills (brainstorming, writing-plans, executing-plans, TDD, systematic-debugging, verification-before-completion), LLM API integration, RAG pipelines (embeddings, chunking, vector search), prompt engineering, evaluation & token-cost optimization
 
 ## Professional Experience
 
@@ -37,22 +37,20 @@ Full Stack Engineer with 5+ years of experience building scalable systems for di
 
 *08/2021 – Present | Lahore, Pakistan*
 
-**Lula Commerce** — U.S. Convenience-Retail Commerce Platform — [lulacommerce.com](https://www.lulacommerce.com/)
+**Lula Commerce** — [lulacommerce.com](https://www.lulacommerce.com/)
 
-*Venture-backed platform ($16M+ raised, incl. an $8M Series A) digitizing U.S. convenience retail: 2,200+ stores across all 50 states, ~24,000 orders/week, ~$2M monthly sales.*
+*U.S. convenience-retail commerce platform ($16M+ raised, incl. an $8M Series A): 2,200+ stores across all 50 states, ~24,000 orders/week, ~$2M monthly sales.*
 
-- Led backend engineering across core microservices for stores, orders, inventory, and partner integrations, contributing directly to the $8M Series A round.
-- Migrated a legacy monolith to AWS ECS-based microservices and added Redis caching with PostgreSQL query tuning — cutting infrastructure costs by **$12,000+ annually** and increasing order processing speed by **60%**.
-- Built low-latency (**3–5 ms**) webhooks for UberEats, DoorDash, and Grubhub, enabling real-time order ingestion at scale.
-- Developed inventory and item-management services, onboarding **440+ stores in a single batch with 100% uptime**, and gated new functionality behind PostHog feature flags for controlled rollout.
+- Led backend engineering across core microservices for stores, orders, inventory, and partner integrations, contributing directly to the **$8M Series A** round.
+- Migrated a legacy monolith to AWS ECS microservices with Redis caching and PostgreSQL query tuning — cutting infrastructure costs **$12,000+/year** and increasing order processing speed **60%**.
+- Built low-latency (**3–5 ms**) webhooks for UberEats, DoorDash, and Grubhub, and onboarded **440+ stores in a single batch with 100% uptime** behind PostHog feature flags.
 - Integrated Twilio, SendGrid, and Firebase Cloud Messaging, improving notification reliability and saving **$1,100–$1,200/month**.
-- Mentored junior engineers and set backend standards for architecture, performance, and code review.
-- Used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors; reviewed and load-tested all generated code before release.
+- Mentored junior engineers and set backend standards; used Claude Code with MCP-connected database context to accelerate service scaffolding and cross-service refactors.
 
 **Mental Health Match** — [mentalhealthmatch.com](https://mentalhealthmatch.com/)
 
 - Created Node.js backend services supporting therapist–client matching logic.
-- Built SEO-optimized Next.js pages with fast SSR/ISR, improving Google crawl ranking.
+- Built SEO-optimized Next.js pages with fast SSR/ISR, achieving a **100/100 SEO score** and improving Google crawl ranking.
 - Designed and tuned PostgreSQL queries for user profiles and search filters.
 - Implemented Next.js parallel routes and image optimization for improved performance.
 - Improved site visibility through structured data and crawl-friendly routing.
